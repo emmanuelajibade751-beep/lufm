@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUFM — Feeding Lagos</title>
+  <script type="module" crossorigin src="/lufm/assets/index-F7AtJ76h.js"></script>
+  <link rel="stylesheet" crossorigin href="/lufm/assets/index-CHGWSFji.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🍲</span>
+      <div>
+        <h1>Feeding Lagos</h1>
+        <p class="tagline">How much farmland does it take to feed one megacity?</p>
+      </div>
+    </div>
+    <div class="clockbox">
+      <div class="sim-clock" id="sim-clock">06:00</div>
+      <div class="sim-day" id="sim-day">Day 1 · NOW mode</div>
+    </div>
+    <div class="controls">
+      <button id="btn-play" class="chunky" title="Play / pause">⏸</button>
+      <button id="btn-speed" class="chunky" title="Simulation speed">×1</button>
+      <button id="btn-weather" class="chunky" title="Weather lever: auto (30% wet days) / always rain / always dry">☁️ auto</button>
+      <button id="btn-motion" class="chunky" title="Reduce motion: hides pulse dots, rain streaks and smoke">🎞 full</button>
+      <span class="badge-synthetic" title="Agents are simulated; meal composition is calibrated to NLSS 2018/19 Lagos shares">SYNTHETIC</span>
+    </div>
+  </header>
+
+  <!-- Headline gauge: the whole point of the tool -->
+  <section class="land-banner card" id="land-banner">
+    <div class="land-headline">
+      <span class="land-number" id="land-lagoses">—</span>
+      <span class="land-caption">Lagoses of farmland needed to feed Lagos for a year</span>
+    </div>
+    <div class="land-controls">
+      <button id="btn-land-mode" class="mini-chunky" title="Paint the farmland by food category, or show the plain total">🎨 by food</button>
+      <button id="btn-land-hide" class="mini-chunky" title="Toggle the silhouettes">🙈 hide</button>
+    </div>
+    <div class="land-shapes-wrap" id="land-shapes-wrap">
+      <div class="land-shapes" id="land-shapes"></div>
+      <div class="land-legend" id="land-legend"></div>
+    </div>
+    <div class="land-detail" id="land-detail">warming up the kitchens…</div>
+  </section>
+
+  <main class="layout">
+    <!-- Map -->
+    <section class="map-panel card">
+      <div class="panel-title">
+        <h2>🗺️ Lagos, live</h2>
+        <span class="hint" id="dot-scale">1 dot ≈ 57,000 Lagosians</span>
+      </div>
+      <div class="map-wrap">
+        <div id="map"></div>
+        <canvas id="agent-canvas"></canvas>
+        <div id="follow-banner" class="follow-banner hidden">
+          <span id="follow-text">…</span>
+          <button id="follow-stop" title="Stop following">✕</button>
+        </div>
+        <div id="day-review" class="day-review hidden">
+          <button id="day-review-close" title="Dismiss">✕</button>
+          <div id="day-review-body"></div>
+        </div>
+      </div>
+      <div class="map-legend">
+        <span><i class="dot dot-young"></i> Young</span>
+        <span><i class="dot dot-adult"></i> Adults</span>
+        <span><i class="dot dot-old"></i> Elders</span>
+        <span>🚌 danfo</span>
+        <span>🛶 canoe</span>
+        <span class="eating-key">🍛 = eating</span>
+        <span>houses, churches, mosques, schools &amp; bukas appear as you zoom in · <strong>click anyone to meet them</strong></span>
+      </div>
+    </section>
+
+    <!-- Right rail -->
+    <aside class="rail">
+      <section class="card" id="mannequin-panel">
+        <div class="panel-title"><h2>👥 Who is Lagos?</h2><span class="hint">2023 projection: 13.7M people</span></div>
+        <div class="mannequins" id="mannequins"></div>
+      </section>
+
+      <section class="card">
+        <div class="panel-title"><h2>🍛 What Lagos ate today</h2><span class="hint" id="meals-count">0 meals</span></div>
+        <div class="food-bars" id="food-bars"></div>
+        <div class="away-meter">
+          <div class="away-label">Meals eaten out (bukas &amp; street food)</div>
+          <div class="away-track"><div class="away-fill" id="away-fill"></div><span class="away-target" title="NLSS 2018/19: 30.5% of food spending is away from home"></span></div>
+          <div class="away-value" id="away-value">0%</div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Sankey -->
+    <section class="card sankey-panel">
+      <div class="panel-title">
+        <h2>🌾 Farm → Feed → Fork</h2>
+        <span class="hint">flows grow as people eat · animal feed included (2–3 kg of crops per kg of meat)</span>
+      </div>
+      <div id="sankey"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Calibrated to NLSS 2018/19 (Lagos, n=600): food-group expenditure shares, 92.6% away-from-home prevalence, 30.5% away-from-home spend share.
+    Agent movement, schedules, crop yields, import shares (rice ~45%, frozen fish ~35%, dairy ~60%) and the 12% post-harvest loss are
+    <strong>SYNTHETIC / ASSUMPTION</strong> — this is a calculator being exercised, not a measurement.
+    The Lagos silhouettes are a simplified schematic outline, not survey geometry. Map © OpenStreetMap contributors.</p>
+  </footer>
+
+</body>
+</html>
