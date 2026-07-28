@@ -10,8 +10,8 @@
   <meta property="og:image" content="./og.png">
   <meta name="twitter:card" content="summary_large_image">
   <title>Feeding Lagos - The Lagos Urban Food Model</title>
-  <script type="module" crossorigin src="/lufm/assets/index-BhJnad28.js"></script>
-  <link rel="stylesheet" crossorigin href="/lufm/assets/index-CdLQoXZt.css">
+  <script type="module" crossorigin src="/lufm/assets/index-BTnAvgD7.js"></script>
+  <link rel="stylesheet" crossorigin href="/lufm/assets/index-xkV8msBG.css">
 </head>
 <body>
   <a class="skip-link" href="#guide">SKIP TO HOW THIS MODEL WORKS</a>
@@ -206,6 +206,7 @@
           <button id="btn-speed" class="control-button"><span>SPEED</span><b>x1</b></button>
           <button id="btn-weather" class="control-button"><span>WEATHER</span><b>AUTO</b></button>
           <button id="btn-motion" class="control-button"><span>MOTION</span><b>FULL</b></button>
+          <button id="btn-city-form" class="control-button"><span>CITY FORM</span><b>3D ON</b></button>
           <button id="btn-random-person" class="control-button accent-control"><span>HUMAN VIEW</span><b>MEET SOMEONE</b></button>
         </div>
         <span class="badge-synthetic">SYNTHETIC CITY / EVIDENCE-CALIBRATED</span>
@@ -216,19 +217,53 @@
         <div><span>BUKA QUEUE</span><b id="queue-now">-</b></div>
         <div><span>CURRENT WEATHER</span><b id="weather-now">DRY</b></div>
       </div>
-      <div class="city-layout">
+      <section id="city-investigation-shell" class="city-investigation-shell" aria-label="Food-system investigation controls">
+        <div class="city-investigation-bar">
+          <div class="city-mode-switch" role="group" aria-label="City reading mode">
+            <button id="city-mode-overview" class="active" aria-pressed="true"><span>01</span>OVERVIEW</button>
+            <button id="city-mode-investigate" aria-pressed="false"><span>02</span>INVESTIGATE</button>
+          </div>
+          <button id="trace-rice" class="trace-rice-button" aria-pressed="false"><span>TRACE RICE</span><b>SOURCE TO MEAL</b></button>
+          <p id="city-investigation-status" aria-live="polite">OVERVIEW / OSM forms and modelled system anchors. Choose Investigate to slow and filter one relationship.</p>
+        </div>
+        <div class="city-commodity-deck">
+          <div><span>ENTER THROUGH A COMMODITY</span><b>One selection links city, mass flow, land and evidence.</b></div>
+          <div id="city-commodity-dock" class="city-commodity-dock" role="group" aria-label="Food-group investigations"></div>
+        </div>
+        <div id="city-scenario-lens" class="city-scenario-lens">
+          <div class="scenario-lens-read"><span id="city-run-label">SCENARIO LENS / CURRENT RUN</span><b id="city-event-label">MATCHED REFERENCE CONDITIONS</b><small id="city-run-disclosure">Sensitivity test, not a forecast or a literal vehicle-path map.</small></div>
+          <div class="scenario-view-switch" role="group" aria-label="Spatial comparison view">
+            <button type="button" data-city-comparison="scenario" aria-pressed="false">SCENARIO</button>
+            <button type="button" data-city-comparison="reference" aria-pressed="false">REFERENCE</button>
+            <button type="button" data-city-comparison="difference" class="active" aria-pressed="true">DIFFERENCE</button>
+          </div>
+          <a href="#next">CHANGE THE RUN</a>
+        </div>
+        <div class="city-model-contract">
+          <span id="city-substrate-state">CITY FORM / LOADING OSM BUILDING CONTEXT</span>
+          <span>LINES, PEOPLE + VEHICLES / MODELLED AGGREGATE SAMPLES — NOT TRACKED JOURNEYS</span>
+        </div>
+      </section>
+      <div class="city-spatial-stage">
         <section class="map-panel">
-          <div class="view-contract"><span>SYSTEM VIEW</span><b id="dot-scale">1 DOT = ABOUT 29,000 LAGOSIANS</b></div>
+          <div class="view-contract"><span>LIVING FOOD CITY / OSM 3D CONTEXT</span><b id="dot-scale">1 MODELLED PERSON TOKEN = ABOUT 29,000 RESIDENTS</b></div>
           <div class="map-wrap">
             <div id="map"></div><canvas id="agent-canvas"></canvas>
+            <div class="map-reading-key" aria-label="Map evidence key">
+              <span><i class="key-solid"></i>THIS RUN</span>
+              <span><i class="key-reference"></i>MATCHED REFERENCE</span>
+              <span><i class="key-anchor"></i>MODELLED ROLE / OSM CONTEXT</span>
+            </div>
             <div id="follow-banner" class="follow-banner hidden"><span id="follow-text">-</span><button id="follow-stop">STOP</button></div>
             <div id="day-review" class="day-review hidden"><button id="day-review-close">CLOSE</button><div id="day-review-body"></div></div>
           </div>
           <div class="map-legend">
             <span><i class="dot dot-young"></i>Young</span><span><i class="dot dot-adult"></i>Adults</span><span><i class="dot dot-old"></i>Elders</span>
-            <span>Danfo routes + stops</span><span>Markets + bukas</span><strong>Click a citizen or place. Zoom in for street level.</strong>
+            <span>OSM building forms</span><span>Food-system anchors</span><strong>Choose Investigate, then click a highlighted facility or flow.</strong>
           </div>
         </section>
+        <div class="city-research-rail">
+        <aside id="flow-inspector" class="flow-inspector" aria-live="polite" aria-label="Food flow inspector" hidden></aside>
         <aside class="human-panel">
           <div class="view-contract"><span>HUMAN PERSPECTIVE</span><b>ONE LIFE / ONE DAY</b></div>
           <div class="human-prompt" id="human-prompt">
@@ -239,6 +274,7 @@
           <div class="mannequin-section"><div class="panel-title"><h3>Who is visible?</h3><span class="hint">ASSUMED age structure</span></div><div class="mannequins" id="mannequins"></div></div>
           <div class="city-logic"><span>HOME</span><i></i><span>TRIP</span><i></i><span>MEAL</span><i></i><span>LAND</span></div>
         </aside>
+        </div>
       </div>
     </section>
 
@@ -281,7 +317,7 @@
         <div><span>READ CAREFULLY</span><p>Thicker flows mean more simulated mass. Imports, feed and losses are declared assumptions until stronger ledgers replace them.</p></div>
         <a href="#next"><span>TRY THIS</span><b>Stress the port or northern corridor in the scenario lab →</b></a>
       </div>
-      <section class="sankey-panel"><div class="network-head"><div><span>LIVE MASS-BALANCE VIEW</span><b>Flows grow as the city eats</b></div><div class="network-key"><span>PRODUCTION</span><i>-></i><span>EXCHANGE</span><i>-></i><span>CONSUMPTION</span></div></div><div id="sankey"></div></section>
+      <section class="sankey-panel"><div class="network-head"><div><span>LIVE MASS-BALANCE VIEW</span><b>Flows grow as the city eats</b></div><div class="network-key"><span>PRODUCTION</span><i>-></i><span>EXCHANGE</span><i>-></i><span>CONSUMPTION</span></div></div><p id="sankey-run-state" class="sankey-run-state" aria-live="polite">ALL FOOD GROUPS / CURRENT RUN / matched reference conditions.</p><div id="sankey"></div></section>
       <div class="network-questions">
         <article><span>01</span><h3>Where do imports enter?</h3><p>Apapa is rendered as a single visible chokepoint. Import shares remain assumptions until the trade account is completed.</p></article>
         <article><span>02</span><h3>Where is animal land hiding?</h3><p>Poultry, meat and dairy pull maize and soy through the feed network before they appear on a plate.</p></article>
